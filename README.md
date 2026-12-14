@@ -2,8 +2,7 @@
 
 A test automation framework built with **Playwright + TypeScript**, covering
 both **UI automation** (Page Object Model) and **API automation**, with
-data-driven test cases, custom fixtures, HTML reporting, and a GitHub Actions
-CI pipeline.
+data-driven test cases, custom fixtures, and HTML reporting.
 
 The targets are public demo applications built for exactly this purpose:
 
@@ -21,7 +20,7 @@ The targets are public demo applications built for exactly this purpose:
 | Fixtures / dependency injection | `fixtures/test-fixtures.ts` injects page objects and an API client into every spec |
 | Negative testing | Wrong password, unknown user, locked-out user, empty fields, missing checkout details, non-existent API resources |
 | Smoke / regression tagging | Key tests tagged `@smoke` (run with `--grep @smoke`) |
-| CI/CD | `.github/workflows/playwright.yml` runs the full suite on every push/PR and uploads the HTML report as an artifact |
+| CI-ready | Playwright config supports CI execution (retries, workers, HTML report artifact); GitHub Actions workflow to be enabled |
 | Reporting & debugging | HTML report, plus screenshot / video / trace retained automatically on failure |
 | Typed API client | `utils/api-client.ts` wraps Playwright's `APIRequestContext` with typed verb helpers |
 | Test documentation | [Test plan](docs/TEST-PLAN.md), [sample bug report](docs/BUG-REPORT-SAMPLE.md), [AI-assisted testing notes](docs/AI-ASSISTED-TESTING.md) |
@@ -47,13 +46,12 @@ sdet-playwright-framework/
 │   ├── ui/                 # login, inventory, checkout specs
 │   └── api/                # posts, users specs
 ├── docs/                   # test plan, bug report sample, AI notes
-├── .github/workflows/      # CI pipeline
 └── playwright.config.ts
 ```
 
 ## Prerequisites
 
-- Node.js 18+ (developed and verified on Node 24; CI uses Node 20)
+- Node.js 18+ (developed and verified on Node 24)
 - npm
 
 ## Setup
