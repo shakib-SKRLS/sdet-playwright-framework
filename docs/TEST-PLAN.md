@@ -4,7 +4,7 @@
 
 Verify the core user journeys of the SauceDemo demo store (login → browse →
 cart → checkout) and the contract of the JSONPlaceholder REST API, with an
-automated suite that runs in CI on every push and pull request.
+automated suite (28 tests) designed to run locally and in CI.
 
 ## 2. Scope
 
@@ -34,7 +34,7 @@ automated suite that runs in CI on every push and pull request.
 | --- | --- |
 | Functional | Every UI spec exercises a user-visible behaviour end to end |
 | Smoke | Critical-path tests tagged `@smoke` (`--grep @smoke`) |
-| Regression | Full suite runs in CI on every push/PR |
+| Regression | Full 28-test suite run before merge/release; CI-ready config |
 | API / contract | Status codes, response shape, field types, echoed payloads |
 | Negative | Bad credentials, locked user, empty fields, missing checkout data, 404s |
 | Data-driven | Login matrix from `data/users.json`; catalog from `data/products.json` |
@@ -45,7 +45,7 @@ automated suite that runs in CI on every push and pull request.
 - **UI target:** https://www.saucedemo.com (override with `BASE_URL`)
 - **API target:** https://jsonplaceholder.typicode.com (override with `API_BASE_URL`)
 - **Browser:** Chromium (Playwright `Desktop Chrome` device profile)
-- **Runtime:** Node.js 18+ locally; Node 20 on GitHub Actions (`ubuntu-latest`)
+- **Runtime:** Node.js 18+ (verified on Node 24)
 - **Test accounts:** SauceDemo's public demo users (see `data/users.json`)
 
 ## 5. Entry criteria
